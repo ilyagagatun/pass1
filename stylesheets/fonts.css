@@ -1,0 +1,48 @@
+/* ==========================================================================
+   fonts.css — подключение шрифтов
+   Montserrat и Anonymous Pro — по лицензии SIL OFL.
+   Grave Pixel — собственный пиксельный шрифт проекта (латиница, цифры, - _ * | . :)
+   ========================================================================== */
+
+/* Широкий геометрический гротеск: заголовки, вертикальный лог, стикеры */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Моноширинный шрифт «заевшего терминала»: «сбой памяти», «СБОЙ СБОЙ» */
+@font-face {
+  font-family: "Anonymous Pro";
+  src: url("../fonts/AnonymousPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anonymous Pro";
+  src: url("../fonts/AnonymousPro-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anonymous Pro";
+  src: url("../fonts/AnonymousPro-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Пиксельный шрифт: бегущая строка и ERR_NO_KEY */
+@font-face {
+  font-family: "Grave Pixel";
+  src: url("../fonts/GravePixel.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

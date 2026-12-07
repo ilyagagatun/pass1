@@ -1,0 +1,324 @@
+/* ==========================================================================
+   animation.css — анимации и состояния наведения
+   Ритм по слайдам:
+   01 параллакс + мигающий курсор в пароле
+   02 бегущая строка
+   03 «заевший терминал»: рывки, дрейф колонок, пульсация СБОЙ
+   04 покачивание надгробий + стикеры, «пружинящие» при наведении
+   05 мигание ERR_NO_KEY
+   06 карточки приподнимаются с жёсткой тенью
+   07 стикеры подвала выравниваются и слегка увеличиваются
+   ========================================================================== */
+
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- 01. Шапка ---------- */
+
+/* курсор в строке пароля мигает (маска закрывает «запечённый» курсор) */
+.hero__computer-caret-mask {
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* компьютер с «!» мерно покачивается */
+.hero__computer {
+  transform-origin: 70% 90%;
+  animation: computer-sway 4.2s ease-in-out infinite;
+}
+
+@keyframes computer-sway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50%      { transform: rotate(1.2deg) translateY(-0.5%); }
+}
+
+.hero__tombstone {
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.hero__tombstone:hover {
+  transform: rotate(-3deg) scale(1.03);
+}
+
+/* ---------- 02. Бегущая строка ---------- */
+
+.password-marquee__track {
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.password-marquee__window:hover .password-marquee__track {
+  animation-play-state: paused;
+}
+
+/* сдвиг ровно на одну из четырёх копий текста — шов не виден */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-25%); }
+}
+
+/* ---------- 03. Сбой памяти ---------- */
+
+/* строки то и дело дёргаются на 2–4 px, как зависший терминал */
+.memory-glitch__words-row {
+  animation: row-jitter 3.6s steps(1, end) infinite;
+}
+
+.memory-glitch__words-row:nth-child(2) { animation-delay: -0.6s; }
+.memory-glitch__words-row:nth-child(3) { animation-delay: -1.3s; }
+.memory-glitch__words-row:nth-child(4) { animation-delay: -1.9s; }
+.memory-glitch__words-row:nth-child(5) { animation-delay: -2.6s; }
+.memory-glitch__words-row:nth-child(6) { animation-delay: -3.1s; }
+
+@keyframes row-jitter {
+  0%, 86%, 100% { transform: translateX(0); }
+  88%           { transform: translateX(4px); }
+  91%           { transform: translateX(-3px); }
+  94%           { transform: translateX(2px); }
+}
+
+/* «СБОЙ СБОЙ»: пульсация и сдвиг цветовых каналов */
+.memory-glitch__title-line {
+  animation: glitch-pulse 2.8s steps(1, end) infinite;
+}
+
+.memory-glitch__title-line--second {
+  animation-delay: -0.35s;
+}
+
+@keyframes glitch-pulse {
+  0%, 70%, 100% {
+    transform: none;
+    text-shadow: none;
+  }
+  72% {
+    transform: translateX(-0.6vw) skewX(-6deg);
+    text-shadow: 0.5vw 0 var(--color-pink), -0.5vw 0 #00e5ff;
+  }
+  76% {
+    transform: translateX(0.5vw);
+    text-shadow: -0.4vw 0 var(--color-pink), 0.4vw 0 #00e5ff;
+  }
+  80% {
+    transform: none;
+    text-shadow: none;
+  }
+}
+
+/* вертикальные колонки медленно «дрейфуют», соседние — в противофазе */
+.vertical-log__column {
+  animation: column-drift 6s ease-in-out infinite alternate;
+}
+
+.vertical-log__column:nth-child(even) {
+  animation-direction: alternate-reverse;
+  animation-duration: 7.5s;
+}
+
+@keyframes column-drift {
+  from { transform: translateY(-1.2%); }
+  to   { transform: translateY(1.2%); }
+}
+
+/* ---------- 04. Забытые надгробия ---------- */
+
+/* стикеры «пружинят» и доворачиваются под курсором */
+.forgotten__sticker {
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.forgotten__sticker--you-forgot:hover { transform: rotate(-2deg) scale(1.03); }
+.forgotten__sticker--question:hover   { transform: rotate(14deg) scale(1.1); }
+.forgotten__sticker--asterisk:hover   { transform: rotate(-22deg) scale(1.1); }
+.forgotten__sticker--but-not-we:hover { transform: rotate(3deg) scale(1.05); }
+
+/* знак вопроса и звёздочка сами тихо покачиваются */
+.forgotten__sticker--question {
+  animation: sticker-wobble 3.4s ease-in-out infinite;
+}
+
+.forgotten__sticker--asterisk {
+  animation: sticker-wobble 4.1s ease-in-out -1.2s infinite;
+}
+
+@keyframes sticker-wobble {
+  0%, 100% { rotate: -4deg; }
+  50%      { rotate: 5deg; }
+}
+
+/* надгробия качаются по очереди со сдвигом по фазе */
+.tombstone {
+  transform-origin: 50% 100%;
+  animation: tombstone-sway 3.6s ease-in-out infinite;
+}
+
+.tombstone:nth-child(2) { animation-delay: -0.9s; }
+.tombstone:nth-child(3) { animation-delay: -1.8s; }
+.tombstone:nth-child(4) { animation-delay: -2.7s; }
+
+@keyframes tombstone-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50%      { transform: rotate(1.6deg); }
+}
+
+/* наведение (или фокус с клавиатуры): пароль на плите раскрывается */
+.tombstone__image {
+  transition: opacity 0.3s ease;
+}
+
+.tombstone:hover,
+.tombstone:focus-visible {
+  animation-play-state: paused;
+  outline: none;
+}
+
+.tombstone:hover .tombstone__image--hidden-password,
+.tombstone:focus-visible .tombstone__image--hidden-password {
+  opacity: 0;
+}
+
+.tombstone:hover .tombstone__image--revealed-password,
+.tombstone:focus-visible .tombstone__image--revealed-password {
+  opacity: 1;
+}
+
+/* ---------- 05. Плашки ошибок ---------- */
+
+.error-block__code {
+  animation: error-blink 1.6s steps(1, end) infinite;
+}
+
+@keyframes error-blink {
+  0%, 62%   { opacity: 1; }
+  64%, 70%  { opacity: 0.1; }
+  72%, 80%  { opacity: 1; }
+  82%, 86%  { opacity: 0.25; }
+  88%, 100% { opacity: 1; }
+}
+
+/* плашки коротко «мигают» контрастом при наведении */
+.error-block {
+  transition: background-color 0.15s steps(2, end), color 0.15s steps(2, end);
+}
+
+.error-block:hover {
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 0.35vw var(--color-black);
+}
+
+.error-block:hover .text-outlined--on-black {
+  color: var(--color-white);
+  -webkit-text-stroke-color: var(--color-black);
+  text-shadow:
+    0.32vw 0.32vw 0 var(--color-black);
+}
+
+.error-block:hover .error-block__code {
+  color: var(--color-black);
+  text-shadow: 0.25vw 0.25vw 0 var(--color-pink);
+}
+
+/* ---------- 06. Триптих артефактов ---------- */
+
+.artifact-card {
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.artifact-card__item {
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.artifact-card:hover,
+.artifact-card:focus-visible {
+  z-index: 2;
+  outline: none;
+  transform: translateY(-1.2vw);
+  box-shadow: 0.9vw 0.9vw 0 var(--color-black);
+}
+
+.artifact-card:hover .artifact-card__item,
+.artifact-card:focus-visible .artifact-card__item {
+  transform: translate(-50%, -50%) rotate(-3deg) scale(1.06);
+}
+
+/* ---------- 07. Подвал со стикерами ---------- */
+
+/* стикеры чуть наклонены и «дышат» */
+.footer-sticker--author  { rotate: -3deg; }
+.footer-sticker--group   { rotate: 2deg; }
+.footer-sticker--curator { rotate: -2deg; }
+
+.footer-sticker {
+  transition: rotate 0.45s var(--ease-spring), scale 0.45s var(--ease-spring);
+}
+
+.footer-sticker:hover {
+  rotate: 0deg;
+  scale: 1.07;
+  z-index: 2;
+}
+
+/* ---------- Появление блоков при прокрутке (где поддерживается) ---------- */
+
+@supports (animation-timeline: view()) {
+  .hero__tombstone,
+  .hero__computer {
+    /* параллакс: стикеры шапки уходят вверх с разной скоростью */
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+    animation-fill-mode: both;
+  }
+
+  .hero__tombstone {
+    animation-name: parallax-slow;
+    animation-timing-function: linear;
+  }
+
+  .hero__computer {
+    animation: computer-sway 4.2s ease-in-out infinite;
+    animation-timeline: auto;
+  }
+
+  @keyframes parallax-slow {
+    to { translate: 0 -6vw; }
+  }
+
+  .memory-glitch__words,
+  .memory-glitch__title,
+  .memory-glitch__vertical-log,
+  .error-block,
+  .artifact-card {
+    animation: block-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  @keyframes block-reveal {
+    from {
+      opacity: 0;
+      translate: 0 3vw;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+/* ---------- Уважение к настройке «уменьшить движение» ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

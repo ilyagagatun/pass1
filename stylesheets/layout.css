@@ -1,0 +1,557 @@
+/* ==========================================================================
+   layout.css — базовая вёрстка для десктопа (макет 1920 px)
+   Размеры заданы в vw: 1 px макета = 0.052vw, поэтому плакат масштабируется
+   вместе с окном. Адаптив под планшеты и телефоны — в adaptive.css.
+   ========================================================================== */
+
+:root {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-pink: #ff2e93;
+  --color-paper: #d5d5d3;
+
+  --font-display: "Montserrat", "Arial Black", Arial, sans-serif;
+  --font-terminal: "Anonymous Pro", "Courier New", monospace;
+  --font-pixel: "Grave Pixel", "Courier New", monospace;
+
+  /* толщина белых «швов» между блоками плаката */
+  --page-gap: 0.5vw;
+}
+
+/* ---------- Страница ---------- */
+
+html {
+  background: var(--color-white);
+  /* свой курсор: ржавый ключ с розовым ушком (подсказка — в самом низу файла) */
+  cursor: url("../images/cursor-key.png") 0 0, auto;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+  overflow-x: hidden;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-display);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sticker {
+  /* вырезанные стикеры можно «трогать» */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Контурный заголовок: белые буквы с чёрной обводкой и смещённой тенью */
+.text-outlined {
+  color: var(--color-white);
+  font-weight: 900;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.2vw var(--color-black);
+  paint-order: stroke fill;
+  text-shadow:
+    -0.28vw 0.28vw 0 var(--color-black),
+    -0.4vw 0.4vw 0 var(--color-white);
+}
+
+/* Вариант для чёрных плашек: чёрные буквы с белой обводкой */
+.text-outlined--on-black {
+  color: var(--color-black);
+  -webkit-text-stroke: 0.3vw var(--color-white);
+  text-shadow:
+    0.4vw 0.4vw 0 var(--color-black),
+    0.55vw 0.55vw 0 var(--color-white);
+}
+
+/* ==========================================================================
+   01. Шапка-коллаж
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  aspect-ratio: 1920 / 1037;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__title {
+  position: absolute;
+  top: 2.6%;
+  left: 20.4%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  font-size: 8.5vw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero__title-line {
+  display: block;
+  color: var(--color-white);
+  font-weight: 900;
+  -webkit-text-stroke: 0.2vw var(--color-black);
+  paint-order: stroke fill;
+  text-shadow:
+    -0.28vw 0.28vw 0 var(--color-black),
+    -0.4vw 0.4vw 0 var(--color-white);
+}
+
+.hero__title-line--second {
+  margin-left: 24.9vw;
+}
+
+.hero__tombstone {
+  position: absolute;
+  top: 31.5%;
+  left: 10.8%;
+  z-index: 1;
+  width: 34.5%;
+}
+
+.hero__computer {
+  position: absolute;
+  top: 44.5%;
+  left: 51.5%;
+  z-index: 1;
+  width: 34.6%;
+}
+
+/* Маска закрывает «запечённый» в картинке курсор — на его месте мигает свой */
+.hero__computer-caret-mask {
+  position: absolute;
+  top: 35.2%;
+  left: 59.2%;
+  width: 1.7%;
+  height: 8.6%;
+  background: #d6d6d4;
+}
+
+/* ==========================================================================
+   02. Бегущая строка
+   ========================================================================== */
+
+.password-marquee {
+  padding: 0.5vw;
+  background: var(--color-white);
+}
+
+.password-marquee__window {
+  display: flex;
+  align-items: center;
+  height: 7.4vw;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.password-marquee__track {
+  display: flex;
+  flex: none;
+  width: max-content;
+}
+
+.password-marquee__text {
+  flex: none;
+  color: var(--color-white);
+  font-family: var(--font-pixel);
+  font-size: 3.25vw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: pre;
+}
+
+/* ==========================================================================
+   03. Сбой памяти
+   ========================================================================== */
+
+.memory-glitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.45vw;
+  height: 49.5vw;
+  padding: 0.45vw;
+  background: var(--color-black);
+}
+
+.memory-glitch__words {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0.3vw 0.4vw;
+  overflow: hidden;
+  background: var(--color-white);
+  font-family: var(--font-terminal);
+  font-size: 3.05vw;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.memory-glitch__words-row {
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.memory-glitch__title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 2.4vw;
+  overflow: hidden;
+  background: var(--color-white);
+  font-family: var(--font-terminal);
+  font-size: 11vw;
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.memory-glitch__title-line {
+  display: block;
+}
+
+.memory-glitch__title-line--second {
+  margin-left: 8vw;
+}
+
+.memory-glitch__vertical-log {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 0 0.3vw;
+  overflow: hidden;
+  background: var(--color-white);
+  font-size: 3.4vw;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.vertical-log__column {
+  /* в вертикальном режиме письма главная ось flex-контейнера идёт сверху вниз */
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0.3vw 0;
+  writing-mode: vertical-rl;
+}
+
+/* «воспоминания» и «мы» идут встык, а «нашли … ваши» разведены по краям */
+.vertical-log__column:nth-child(even) {
+  justify-content: flex-start;
+}
+
+.vertical-log__column span {
+  display: block;
+}
+
+/* ==========================================================================
+   04. Забытые надгробия
+   ========================================================================== */
+
+.forgotten {
+  position: relative;
+  aspect-ratio: 1920 / 1381;
+  overflow: hidden;
+  background: var(--color-black) url("../images/forgotten-bg.jpg") center / cover no-repeat;
+}
+
+.forgotten__sticker {
+  position: absolute;
+  height: auto;
+}
+
+.forgotten__sticker--you-forgot {
+  top: 2.9%;
+  left: 2.5%;
+  width: 64.6%;
+}
+
+.forgotten__sticker--question {
+  top: 8.3%;
+  left: 75.3%;
+  width: 13%;
+}
+
+.forgotten__sticker--asterisk {
+  top: 35.6%;
+  left: 27.8%;
+  width: 16%;
+}
+
+.forgotten__sticker--but-not-we {
+  top: 35.6%;
+  left: 56.6%;
+  width: 38.2%;
+}
+
+.forgotten__plate-image {
+  width: 100%;
+}
+
+.forgotten__plate-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  white-space: nowrap;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.forgotten__plate-text--you-forgot {
+  font-size: 6.9vw;
+}
+
+.forgotten__plate-text--but-not-we {
+  font-size: 3.9vw;
+  font-style: italic;
+  transform: translate(-50%, -50%) rotate(-3deg) skewX(-6deg);
+  -webkit-text-stroke-width: 0.14vw;
+}
+
+.tombstones {
+  position: absolute;
+  top: 60.8%;
+  left: 8.7%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 1.6%;
+  width: 85.4%;
+}
+
+.tombstone {
+  position: relative;
+}
+
+.tombstone__image {
+  width: 100%;
+}
+
+/* розовая версия с раскрытым паролем лежит поверх серой и скрыта */
+.tombstone__image--revealed-password {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 101.7%;
+  max-width: none;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   05. Плашки ошибок
+   ========================================================================== */
+
+.error-blocks {
+  display: grid;
+  grid-template-columns: 1.29fr 1fr;
+  grid-template-rows: 248fr 416fr;
+  gap: 0.8vw;
+  aspect-ratio: 1920 / 700;
+  padding: 0.5vw;
+  background: var(--color-white);
+}
+
+.error-block {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.error-block--forgotten-passwords {
+  grid-row: 1 / span 2;
+  padding: 0 1.4vw;
+}
+
+.error-block--error-code {
+  justify-content: center;
+}
+
+.error-block--key-lost {
+  padding: 0 1.2vw;
+}
+
+.error-block__headline {
+  font-size: 6.8vw;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.error-block__headline-line,
+.error-block__message-line {
+  display: block;
+}
+
+.error-block__code {
+  color: var(--color-white);
+  font-family: var(--font-pixel);
+  font-size: 4.6vw;
+  line-height: 1;
+  text-shadow:
+    0.25vw 0.25vw 0 var(--color-black),
+    0.4vw 0.4vw 0 var(--color-white);
+}
+
+.error-block__message {
+  font-size: 4vw;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* ==========================================================================
+   06. Триптих артефактов
+   ========================================================================== */
+
+.artifacts {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr;
+  gap: 0.3vw;
+  aspect-ratio: 1920 / 712;
+  padding: 0.3vw;
+  background: var(--color-pink);
+}
+
+.artifact-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.artifact-card__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artifact-card__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.artifact-card--keyboard .artifact-card__item {
+  width: 64%;
+  top: 52%;
+  left: 47%;
+}
+
+.artifact-card--keys .artifact-card__item {
+  width: 55%;
+  top: 48%;
+  left: 52%;
+}
+
+.artifact-card--notebook .artifact-card__item {
+  width: 72%;
+  top: 50%;
+  left: 53%;
+}
+
+/* ==========================================================================
+   07. Подвал со стикерами
+   ========================================================================== */
+
+.footer-stickers {
+  position: relative;
+  aspect-ratio: 1920 / 365;
+  overflow: hidden;
+  background: var(--color-black) url("../images/footer-bg.jpg") center / cover no-repeat;
+}
+
+.footer-sticker {
+  position: absolute;
+}
+
+.footer-sticker__plate {
+  width: 100%;
+}
+
+.footer-sticker--author {
+  top: 15%;
+  left: 2.1%;
+  width: 26.2%;
+}
+
+.footer-sticker--group {
+  top: 11%;
+  left: 28.7%;
+  width: 37.8%;
+}
+
+.footer-sticker--curator {
+  top: 17%;
+  left: 63.8%;
+  width: 30.6%;
+}
+
+.footer-sticker__text-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82%;
+  transform: translate(-50%, -50%);
+}
+
+.footer-sticker--group .footer-sticker__text-image {
+  width: 58%;
+}
+
+.footer-sticker__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2.3vw;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  -webkit-text-stroke-width: 0.12vw;
+}
+
+/* ==========================================================================
+   Курсоры
+   key  — обычный курсор (задан на html выше)
+   lock — на всём, с чем можно «поиграть»: стикеры, надгробия, карточки
+   star — над шапкой-коллажем
+   Число после картинки — точка нажатия (hotspot) в пикселях.
+   ========================================================================== */
+
+.hero {
+  cursor: url("../images/cursor-star.png") 24 24, crosshair;
+}
+
+a,
+.sticker,
+.tombstone,
+.artifact-card,
+.footer-sticker {
+  cursor: url("../images/cursor-lock.png") 24 10, pointer;
+}
