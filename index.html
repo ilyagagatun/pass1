@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кладбище паролей</title>
+  <meta name="description" content="Кладбище паролей — веб-плакат о забытых паролях, сбоях памяти и потерянных ключах.">
+  <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+<body class="page">
+
+  <!-- 01. Шапка-коллаж -->
+  <section class="hero" id="slide-01-hero-collage">
+    <img class="hero__background" src="images/hero-bg.png" alt="">
+
+    <h1 class="hero__title">
+      <span class="hero__title-line hero__title-line--first">Кладбище</span>
+      <span class="hero__title-line hero__title-line--second">паролей</span>
+    </h1>
+
+    <img class="hero__tombstone sticker" src="images/hero-tombstone.png" alt="Надгробие с паролем из звёздочек и ржавыми замками">
+
+    <div class="hero__computer sticker">
+      <img class="hero__computer-image" src="images/hero-computer.png" alt="Старый компьютер с полем ввода пароля и восклицательным знаком">
+      <span class="hero__computer-caret-mask" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- 02. Бегущая строка с кодами -->
+  <section class="password-marquee" id="slide-02-marquee-passwords" aria-label="Бегущая строка с паролями">
+    <div class="password-marquee__window">
+      <div class="password-marquee__track" aria-hidden="true">
+        <span class="password-marquee__text">QWERT Y 123 - IL YAGAGAT UNPES - Q - </span>
+        <span class="password-marquee__text">QWERT Y 123 - IL YAGAGAT UNPES - Q - </span>
+        <span class="password-marquee__text">QWERT Y 123 - IL YAGAGAT UNPES - Q - </span>
+        <span class="password-marquee__text">QWERT Y 123 - IL YAGAGAT UNPES - Q - </span>
+      </div>
+      <p class="visually-hidden">QWERTY123</p>
+    </div>
+  </section>
+
+  <!-- 03. Сбой памяти -->
+  <section class="memory-glitch" id="slide-03-memory-glitch-grid">
+    <div class="memory-glitch__words" aria-hidden="true">
+      <p class="memory-glitch__words-row">сбой памяти сбой памяти</p>
+      <p class="memory-glitch__words-row">сбой памяти сбой памяти</p>
+      <p class="memory-glitch__words-row">сбой памяти сбой памяти</p>
+      <p class="memory-glitch__words-row">сбой памяти сбой памяти</p>
+      <p class="memory-glitch__words-row">сбой памяти сбой памяти</p>
+      <p class="memory-glitch__words-row">сбой памяти сбой памяти</p>
+    </div>
+
+    <h2 class="memory-glitch__title">
+      <span class="memory-glitch__title-line memory-glitch__title-line--first">сбой</span>
+      <span class="memory-glitch__title-line memory-glitch__title-line--second">сбой</span>
+    </h2>
+
+    <div class="memory-glitch__vertical-log" role="img" aria-label="Мы нашли ваши воспоминания">
+      <p class="vertical-log__column"><span>мы</span><span>нашли</span><span>ваши</span></p>
+      <p class="vertical-log__column"><span>воспоминания</span><span>мы</span></p>
+      <p class="vertical-log__column"><span>нашли</span><span>ваши</span></p>
+      <p class="vertical-log__column"><span>воспоминания</span><span>мы</span></p>
+      <p class="vertical-log__column"><span>нашли</span><span>ваши</span></p>
+      <p class="vertical-log__column"><span>воспоминания</span><span>мы</span></p>
+      <p class="vertical-log__column"><span>нашли</span><span>ваши</span></p>
+      <p class="vertical-log__column"><span>воспоминания</span><span>мы</span></p>
+      <p class="vertical-log__column"><span>нашли</span><span>ваши</span></p>
+      <p class="vertical-log__column"><span>воспоминания</span><span>мы</span></p>
+      <p class="vertical-log__column"><span>нашли</span><span>ваши</span></p>
+      <p class="vertical-log__column"><span>воспоминания</span></p>
+    </div>
+  </section>
+
+  <!-- 04. Забытые надгробия -->
+  <section class="forgotten" id="slide-04-forgotten-tombstones">
+    <div class="forgotten__sticker forgotten__sticker--you-forgot sticker">
+      <img class="forgotten__plate-image" src="images/plate-pink.png" alt="">
+      <p class="forgotten__plate-text forgotten__plate-text--you-forgot text-outlined">Ты забыл</p>
+    </div>
+
+    <img class="forgotten__sticker forgotten__sticker--question sticker" src="images/sticker-question.png" alt="Вопросительный знак">
+    <img class="forgotten__sticker forgotten__sticker--asterisk sticker" src="images/sticker-asterisk.png" alt="Звёздочка">
+
+    <div class="forgotten__sticker forgotten__sticker--but-not-we sticker">
+      <img class="forgotten__plate-image" src="images/plate-blue-small.png" alt="">
+      <p class="forgotten__plate-text forgotten__plate-text--but-not-we text-outlined">Но не мы</p>
+    </div>
+
+    <ul class="tombstones">
+      <li class="tombstone" tabindex="0">
+        <img class="tombstone__image tombstone__image--hidden-password" src="images/grave-grey-1.png" alt="Надгробие R.I.P. с паролем из звёздочек">
+        <img class="tombstone__image tombstone__image--revealed-password" src="images/grave-pink-1.png" alt="Надгробие с раскрытым паролем QWERTY123">
+      </li>
+      <li class="tombstone" tabindex="0">
+        <img class="tombstone__image tombstone__image--hidden-password" src="images/grave-grey-2.png" alt="Надгробие R.I.P. с паролем из звёздочек">
+        <img class="tombstone__image tombstone__image--revealed-password" src="images/grave-pink-2.png" alt="Надгробие с раскрытым паролем IVAN1999">
+      </li>
+      <li class="tombstone" tabindex="0">
+        <img class="tombstone__image tombstone__image--hidden-password" src="images/grave-grey-3.png" alt="Надгробие R.I.P. с паролем из звёздочек">
+        <img class="tombstone__image tombstone__image--revealed-password" src="images/grave-pink-3.png" alt="Надгробие с раскрытым паролем PASSWORD">
+      </li>
+      <li class="tombstone" tabindex="0">
+        <img class="tombstone__image tombstone__image--hidden-password" src="images/grave-grey-4.png" alt="Надгробие R.I.P. с паролем из звёздочек">
+        <img class="tombstone__image tombstone__image--revealed-password" src="images/grave-pink-4.png" alt="Надгробие с раскрытым паролем 123456">
+      </li>
+    </ul>
+  </section>
+
+  <!-- 05. Плашки ошибок -->
+  <section class="error-blocks" id="slide-05-error-blocks">
+    <div class="error-block error-block--forgotten-passwords">
+      <h2 class="error-block__headline text-outlined text-outlined--on-black">
+        <span class="error-block__headline-line">Забытые</span>
+        <span class="error-block__headline-line">пароли</span>
+        <span class="error-block__headline-line">не умирают</span>
+      </h2>
+    </div>
+    <div class="error-block error-block--error-code">
+      <p class="error-block__code">ERR_NO_KEY</p>
+    </div>
+    <div class="error-block error-block--key-lost">
+      <p class="error-block__message text-outlined text-outlined--on-black">
+        <span class="error-block__message-line">Ключ потерян</span>
+        <span class="error-block__message-line">где&#8209;то в архиве</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 06. Триптих артефактов -->
+  <section class="artifacts" id="slide-06-artifacts-triptych">
+    <article class="artifact-card artifact-card--keyboard" tabindex="0">
+      <img class="artifact-card__background" src="images/card-bg-left.png" alt="">
+      <img class="artifact-card__item" src="images/sticker-keyboard.png" alt="Старая клавиатура">
+    </article>
+    <article class="artifact-card artifact-card--keys" tabindex="0">
+      <img class="artifact-card__background" src="images/card-bg-middle.jpg" alt="">
+      <img class="artifact-card__item" src="images/sticker-keys.png" alt="Связка ржавых ключей">
+    </article>
+    <article class="artifact-card artifact-card--notebook" tabindex="0">
+      <img class="artifact-card__background" src="images/card-bg-right.jpg" alt="">
+      <img class="artifact-card__item" src="images/sticker-notebook.png" alt="Блокнот с записью Ivan1999">
+    </article>
+  </section>
+
+  <!-- 07. Подвал со стикерами -->
+  <footer class="footer-stickers" id="slide-07-footer-stickers">
+    <div class="footer-sticker footer-sticker--author sticker">
+      <img class="footer-sticker__plate" src="images/plate-purple-left.png" alt="">
+      <img class="footer-sticker__text-image" src="images/text-name-ilya.png" alt="Пекарский Илья">
+    </div>
+    <div class="footer-sticker footer-sticker--group sticker">
+      <img class="footer-sticker__plate" src="images/plate-blue-large.png" alt="">
+      <img class="footer-sticker__text-image" src="images/text-group-b26d309.png" alt="Группа Б26Д309">
+    </div>
+    <div class="footer-sticker footer-sticker--curator sticker">
+      <img class="footer-sticker__plate" src="images/plate-purple-right.png" alt="">
+      <p class="footer-sticker__text text-outlined">Спасибо куратору</p>
+    </div>
+  </footer>
+
+</body>
+</html>
